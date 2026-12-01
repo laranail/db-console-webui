@@ -39,7 +39,7 @@
         "illuminate/routing": "^13.0",
         "illuminate/support": "^13.0",
         "laranail/db-console": "^0.1.1",
-        "laranail/package-tools": "^0.1.10",
+        "laranail/package-tools": "^0.1.17",
         "livewire/livewire": "^3.5.19 || ^4.0",
         "livewire/flux": "^2.0"
     },
@@ -84,6 +84,21 @@
         },
         "branch-alias": {
             "dev-main": "0.1.x-dev"
+        },
+        "laranail": {
+            "test-db": {
+                "connections": ["pgsql"],
+                "group": "live",
+                "project": "dbconsole",
+                "principal": "creator",
+                "together": true,
+                "env": {
+                    "DB_CONSOLE_LIVE_{CONNECTION}_HOST": "{host}",
+                    "DB_CONSOLE_LIVE_{CONNECTION}_PORT": "{port}",
+                    "DB_CONSOLE_LIVE_{CONNECTION}_ADMIN_USER": "{user}",
+                    "DB_CONSOLE_LIVE_{CONNECTION}_ADMIN_PASSWORD": "{password}"
+                }
+            }
         }
     },
     "minimum-stability": "dev",
