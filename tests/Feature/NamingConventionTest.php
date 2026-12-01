@@ -220,9 +220,14 @@ it('mounts a component under its deprecated bare name, announcing the replacemen
     $this->migrateCatalog();
     Gate::before(fn ($user = null): bool => true);
 
+    // Only this package's own notices are counted. A dependency may deprecate something too:
+    // symfony/http-foundation 8.1 announces that Laravel sets Response::$headers directly, and
+    // collecting that here would fail this test for a change that is not this package's.
     $notices = [];
     set_error_handler(function (int $level, string $message) use (&$notices): bool {
-        $notices[] = $message;
+        if (str_contains($message, 'db-console-webui')) {
+            $notices[] = $message;
+        }
 
         return true;
     }, E_USER_DEPRECATED);
