@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **The live PostgreSQL tests run locally through `vendor/bin/laranail-test-db`.** The block in
+  `extra.laranail.test-db` asks dbpantry's fixture for a fresh database and a role with `CREATEDB
+  CREATEROLE` and no superuser, which is what the live group asserts it runs as. The MySQL half
+  stays on CI's `live` job, because its `sql_require_primary_key` would change the fixture every
+  other suite shares. Needs `laranail/package-tools` `^0.1.17`, the first release whose helper
+  takes `principal: creator`.
+
 ## [0.1.2] - 2026-10-20
 
 ### Changed
