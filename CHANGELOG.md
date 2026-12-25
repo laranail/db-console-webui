@@ -7,8 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.3] - 2027-01-05
+
 ### Changed
 
+- The package's author address is now the community inbox, `opensource@simtabi.com`.
+- The issue form's security link now goes to `security@simtabi.com`, the disclosure address.
 - **The live PostgreSQL tests run locally through `vendor/bin/laranail-test-db`.** The block in
   `extra.laranail.test-db` asks dbpantry's fixture for a fresh database and a role with `CREATEDB
   CREATEROLE` and no superuser, which is what the live group asserts it runs as. The MySQL half
@@ -115,6 +119,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Initial public release.
 
-[Unreleased]: https://github.com/laranail/db-console-webui/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/laranail/db-console-webui/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/laranail/db-console-webui/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/laranail/db-console-webui/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/laranail/db-console-webui/compare/v0.1.0...v0.1.1
